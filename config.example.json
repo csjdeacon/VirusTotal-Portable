@@ -1,0 +1,20 @@
+{
+  "api_key": "",
+  "delay": 15,
+  "poll_interval": 15,
+  "max_wait": 180,
+  "output_dir": "reportes",
+  "formats": ["html", "json", "csv"],
+  "upload": false,
+  "max_size_mb": 650,
+  "extensions": [],
+  "exclude_dirs": [
+    "node_modules",
+    ".git",
+    "__pycache__",
+    "$Recycle.Bin",
+    "System Volume Information"
+  ],
+  "cache_days": 7,
+  "quiet": false
+}

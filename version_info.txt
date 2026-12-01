@@ -1,0 +1,32 @@
+VSVersionInfo(
+  ffi=FixedFileInfo(
+    filevers=(2, 0, 0, 0),
+    prodvers=(2, 0, 0, 0),
+    mask=0x3f,
+    flags=0x0,
+    OS=0x40004,
+    fileType=0x1,
+    subtype=0x0,
+    date=(0, 0)
+  ),
+  kids=[
+    StringFileInfo(
+      [
+        StringTable(
+          u'040a04b0',
+          [
+            StringStruct(u'CompanyName', u'cjdeacon'),
+            StringStruct(u'FileDescription', u'VirusTotal portable cjdeacon'),
+            StringStruct(u'FileVersion', u'2.0.0.0'),
+            StringStruct(u'InternalName', u'VirusTotal portable cjdeacon'),
+            StringStruct(u'LegalCopyright', u'Uso personal'),
+            StringStruct(u'OriginalFilename', u'VirusTotal portable cjdeacon.exe'),
+            StringStruct(u'ProductName', u'VirusTotal portable cjdeacon'),
+            StringStruct(u'ProductVersion', u'2.0.0.0')
+          ]
+        )
+      ]
+    ),
+    VarFileInfo([VarStruct(u'Translation', [0x040a, 1200])])
+  ]
+)

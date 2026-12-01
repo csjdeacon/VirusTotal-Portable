@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ayuda de VirusTotal portable cjdeacon — precauciones y límites</title>
+<style>
+  body{font-family:"Segoe UI",Arial,sans-serif;line-height:1.6;color:#20242a;margin:0;background:#f4f6f8}
+  .wrap{max-width:900px;margin:0 auto;padding:28px 24px 60px}
+  h1{font-size:27px;margin:0 0 6px}
+  h2{font-size:19px;margin:28px 0 8px;padding-bottom:5px;border-bottom:2px solid #dfe4e9}
+  h3{font-size:15px;margin:18px 0 4px}
+  .sub{color:#667;margin-bottom:20px}
+  .card{background:#fff;border-radius:10px;padding:16px 20px;margin:14px 0;box-shadow:0 1px 4px #0002}
+  .peligro{background:#fde7ea;border-left:6px solid #b00020;padding:14px 18px;border-radius:6px;margin:18px 0}
+  .aviso{background:#fff8e1;border-left:6px solid #f9a825;padding:14px 18px;border-radius:6px;margin:18px 0}
+  .info{background:#e8f2ff;border-left:6px solid #1565c0;padding:14px 18px;border-radius:6px;margin:18px 0}
+  .ok{background:#e6f4ea;border-left:6px solid #1b7f3a;padding:14px 18px;border-radius:6px;margin:18px 0}
+  table{width:100%;border-collapse:collapse;margin:10px 0;background:#fff;font-size:14px}
+  th,td{padding:9px 11px;border:1px solid #dde2e7;text-align:left;vertical-align:top}
+  th{background:#eef1f4;width:32%}
+  ul,ol{margin:8px 0 8px 22px;padding:0}
+  li{margin:5px 0}
+  code{background:#eef1f4;padding:1px 5px;border-radius:4px;font-size:13px}
+  a{color:#1565c0}
+  .tag{display:inline-block;padding:2px 9px;border-radius:10px;font-size:12px;font-weight:600}
+  .t-alto{background:#fde7ea;color:#b00020}.t-medio{background:#fff0e0;color:#c05600}
+  .t-precaucion{background:#fff8dc;color:#8a6d00}.t-bajo{background:#e6f4ea;color:#1b7f3a}
+  .pie{color:#667;font-size:12px;margin-top:34px;border-top:1px solid #dde2e7;padding-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>Ayuda de VirusTotal portable cjdeacon</h1>
+<div class="sub">Análisis de archivos con la API oficial de VirusTotal (v3) · Guía de uso, precauciones y límites</div>
+
+<div class="peligro">
+  <b>LEE ESTO ANTES DE USAR LA APLICACIÓN</b><br><br>
+  <b>1. Privacidad:</b> todo archivo que subas —y todo indicador que consultes— se añade al
+  dataset de VirusTotal y queda accesible para la comunidad y fabricantes de antivirus.
+  <b>No analices documentos personales, contraseñas, correos, datos bancarios ni información
+  confidencial o identificable.</b><br><br>
+  <b>2. Modo privado por defecto:</b> sin marcar «Permitir subir…», el programa solo calcula el
+  hash SHA-256 y pregunta si VirusTotal ya conoce ese archivo. No envía el archivo.<br><br>
+  <b>3. No es un antivirus:</b> es una segunda opinión. Puede dar falsos positivos y falsos
+  negativos. <b>Nunca borres un archivo definitivamente basándote solo en este informe.</b><br><br>
+  <b>4. Uso personal:</b> la API pública de VirusTotal es para uso individual e
+  investigación, no para uso comercial.
+</div>
+
+<h2>1. Qué hace la aplicación</h2>
+<div class="card">
+  <ul>
+    <li>Calcula el <b>SHA-256</b> de cada archivo seleccionado y consulta el informe existente en VirusTotal.</li>
+    <li>Si el archivo aún no está en VirusTotal, solo lo sube <b>si tú lo autorizas</b> marcando la casilla correspondiente y confirmando.</li>
+    <li>Muestra cuántos motores lo consideran malicioso, sospechoso o inofensivo.</li>
+    <li>Clasifica el riesgo y <b>sugiere acciones</b> concretas.</li>
+    <li>Guarda reportes <b>HTML, JSON y CSV</b> en <code>Documentos\VirusTotal portable cjdeacon - reportes</code>.</li>
+    <li>Usa una caché local de 7 días para no repetir consultas y ahorrar tu cuota diaria.</li>
+  </ul>
+</div>
+
+<div class="info">
+  <b>No hace:</b> no limpia ni borra nada, no es protección en tiempo real y no escanea todo el disco
+  automáticamente. Para una revisión completa del equipo usa Windows Defender o ClamAV, que no envían
+  tus datos a terceros, y reserva esta herramienta para archivos puntuales sospechosos.
+</div>
+
+<h2>2. Límites diarios y técnicos del plan gratuito</h2>
+<div class="card">
+  <table>
+    <tr><th>Límite</th><th>Valor</th><th>Qué significa en la práctica</th></tr>
+    <tr><td>Peticiones por minuto</td><td><b>4</b></td><td>La app espera 15 segundos entre peticiones para no superarlo.</td></tr>
+    <tr><td>Peticiones por día</td><td><b>500</b></td><td>Se comparte entre consultas por hash, subidas y sondeos de estado. Un archivo nuevo puede consumir 3–15 peticiones mientras se analiza.</td></tr>
+    <tr><td>Tamaño máximo por archivo</td><td><b>650 MB</b></td><td>Hasta 32 MB se suben directamente; de 32 a 650 MB se usa el endpoint de subida grande automáticamente.</td></tr>
+    <tr><td>Motores de análisis</td><td>70+</td><td>Antivirus, sandboxes y herramientas de seguridad.</td></tr>
+    <tr><td>Ámbito</td><td>Personal / investigación</td><td>Prohibido uso comercial con la clave pública.</td></tr>
+    <tr><td>Caché local</td><td>7 días</td><td>Si vuelves a analizar el mismo archivo, se reutiliza el informe sin gastar peticiones.</td></tr>
+  </table>
+  <p><b>Importante:</b> consultar por hash también cuenta como petición. Si alcanzas el límite,
+  VirusTotal responderá <code>HTTP 429</code>. La app espera y reintenta, pero si se agota el cupo
+  diario tendrás que esperar al día siguiente (o usar una clave de pago).</p>
+</div>
+
+<div class="aviso">
+  <b>Cómo gastar menos cuota:</b> analiza carpetas pequeñas en lugar de unidades enteras, filtra por
+  extensiones (por ejemplo <code>exe,dll,ps1,js</code>), mantén activada la caché y evita el modo
+  «subir archivos» salvo que sea necesario.
+</div>
+
+<h2>3. Usar el exe en otro PC (sin Python)</h2>
+<div class="ok">
+  Copia <b>solo el archivo <em>VirusTotal portable cjdeacon.exe</em></b> a cualquier PC con
+  Windows 10/11 de 64 bits y conexión a internet. No hay que instalar Python ni copiar el resto de
+  archivos. Al abrirlo, introduce tu clave API y pulsa <b>Guardar clave</b>. La clave queda en el
+  perfil de ese usuario (<code>%APPDATA%\VirusTotal portable cjdeacon\config.json</code>) y los
+  reportes en <code>Documentos\VirusTotal portable cjdeacon - reportes</code>. La clave NO va
+  incluida en el exe.
+</div>
+
+<h2>4. Cómo usar la interfaz</h2>
+<ol>
+  <li><b>Clave API:</b> regístrate gratis en
+      <a href="https://www.virustotal.com/gui/join-us">virustotal.com/gui/join-us</a>, abre
+      <a href="https://www.virustotal.com/gui/my-apikey">Mi API key</a>, copia la clave y pégala en
+      el campo. Pulsa <b>Guardar clave</b> para no tener que repetirlo.</li>
+  <li><b>Añadir archivos:</b> usa <b>Añadir archivos...</b> para seleccionar varios concretos, o
+      <b>Añadir carpeta...</b> para analizar una carpeta (marca «Incluir subcarpetas» si quieres
+      recursividad). Puedes filtrar por extensiones.</li>
+  <li><b>Modo:</b> deja la casilla de subida <b>desmarcada</b> para el modo privado. Márcala solo si
+      aceptas enviar archivos desconocidos a VirusTotal; la app te pedirá confirmación.</li>
+  <li><b>Analizar:</b> pulsa el botón y observa el progreso. Los resultados se van mostrando en la tabla.</li>
+  <li><b>Ver reporte HTML:</b> al terminar se habilita este botón y abre el informe detallado en tu navegador.</li>
+</ol>
+
+<h2>5. Interpretar el resultado</h2>
+<div class="card">
+  <table>
+    <tr><th>Clasificación</th><th>Significado</th><th>Qué hacer</th></tr>
+    <tr><td><span class="tag t-alto">ALTO</span></td><td>5 o más motores maliciosos</td><td>No ejecutar, poner en cuarentena, escanear el equipo y buscar el origen.</td></tr>
+    <tr><td><span class="tag t-medio">MEDIO</span></td><td>1–4 motores maliciosos</td><td>Verificar firma y procedencia; pedir una segunda opinión antes de fiarse.</td></tr>
+    <tr><td><span class="tag t-precaucion">PRECAUCION</span></td><td>Motores «sospechosos»</td><td>Revisar el origen, comprobar firma digital y volver a consultar en unos días.</td></tr>
+    <tr><td><span class="tag t-bajo">BAJO</span></td><td>0 detecciones</td><td>Probablemente limpio. Mantén el sistema y el antivirus actualizados.</td></tr>
+    <tr><td>sin_reporte / error</td><td>VirusTotal no lo conoce o hubo un problema</td><td>Revisa el mensaje; si quieres analizarlo, usa el modo de subida con las precauciones indicadas.</td></tr>
+  </table>
+</div>
+
+<h3>Si confirmas una amenaza</h3>
+<div class="ok">
+  Orden recomendado: <b>aislar el archivo → no ejecutarlo → escanear con Windows Defender u otro
+  antivirus → identificar la familia de malware → restaurar desde copia limpia si fue ejecutado →
+  cambiar contraseñas si pudo robar credenciales.</b> Ante una infección real, considera pedir ayuda
+  a un profesional.
+</div>
+
+<h2>6. Solución de problemas</h2>
+<div class="card">
+  <ul>
+    <li><b>«API key no válida (401/403)»:</b> vuelve a copiarla desde
+        <a href="https://www.virustotal.com/gui/my-apikey">Mi API key</a> y comprueba que no tenga espacios.</li>
+    <li><b>«Límite de peticiones (429)»:</b> has superado 4/min o 500/día. Espera un minuto o hasta el día siguiente y reduce el número de archivos.</li>
+    <li><b>Todos los archivos aparecen como «sin_reporte»:</b> es normal en modo privado: VirusTotal solo encuentra archivos que alguien envió antes. Activa la subida solo si no son datos sensibles.</li>
+    <li><b>Error al guardar la clave:</b> la app guarda la configuración en <code>%APPDATA%\VirusTotal portable cjdeacon\config.json</code>. Comprueba que esa ruta sea escribible.</li>
+    <li><b>Detalles de errores:</b> se escriben en <code>%TEMP%\vt-portable-cjdeacon-error.txt</code>.</li>
+  </ul>
+</div>
+
+<h2>7. Actualizaciones desde GitHub</h2>
+<div class="info">
+  <b>Repositorio:</b> <a href="https://github.com/csjdeacon/VirusTotal-Portable">csjdeacon/VirusTotal-Portable</a>.
+  Pulsa <b>Buscar actualizaciones</b> en la cabecera de la ventana. Si hay una versión más
+  reciente, se puede descargar e instalar automáticamente: la app se cerrará, el instalador
+  temporal sustituirá el <code>.exe</code> y se volverá a abrir. Si ya estás al día o aún no
+  hay *releases*, lo indicará sin hacer nada más. La clave API no viaja con el
+  <code>.exe</code>, por lo que tras una actualización es posible que tengas que guardarla de
+  nuevo si el perfil de usuario se ha borrado.
+</div>
+
+<h2>8. Enlaces oficiales</h2>
+<div class="card">
+  <ul>
+    <li><a href="https://docs.virustotal.com/reference/overview">Resumen de la API v3</a></li>
+    <li><a href="https://docs.virustotal.com/reference/files-scan">Subir un archivo</a></li>
+    <li><a href="https://docs.virustotal.com/reference/public-vs-premium-api">Límites de la API pública</a></li>
+    <li><a href="https://www.virustotal.com/gui/my-apikey">Tu clave API</a></li>
+  </ul>
+</div>
+
+<div class="pie">
+  VirusTotal portable cjdeacon usa la API pública de VirusTotal. VirusTotal es una marca de Google.
+  Esta herramienta no está afiliada oficialmente a VirusTotal. Consulta siempre los términos de
+  servicio vigentes.
+</div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,13 @@
+# NUNCA subir la clave API real
+config.json
+.vt_cache.json
+
+# Generados por Python / PyInstaller
+__pycache__/
+*.py[cod]
+build/
+dist/
+*.spec
+
+# Reports y diagnósticos locales
+*reportes/
