@@ -14,6 +14,18 @@ Funciona con un criterio **privado por defecto**: calcula el hash SHA-256 de cad
 pregunta a VirusTotal si ya conoce ese hash. **No envía el archivo**. Si el usuario lo autoriza
 expresamente marcando la opción de subida, los archivos desconocidos sí se envían para su análisis.
 
+## Descargas
+
+**[⬇ Descargar VirusTotal portable cjdeacon.exe (v2.0.0, 14,8 MB)](https://github.com/csjdeacon/VirusTotal-Portable/releases/download/v2.0.0/VirusTotal.portable.cjdeacon.exe)**
+
+| Archivo | Versión | Tamaño | Descarga |
+| --- | --- | --- | --- |
+| `VirusTotal.portable.cjdeacon.exe` | v2.0.0 | 14,8 MB | [Descargar](https://github.com/csjdeacon/VirusTotal-Portable/releases/download/v2.0.0/VirusTotal.portable.cjdeacon.exe) |
+
+Todas las versiones están disponibles en
+[Releases](https://github.com/csjdeacon/VirusTotal-Portable/releases). El ejecutable no necesita
+instalación ni Python; solo Windows 10/11 de 64 bits e internet.
+
 ## Qué hace
 
 - Selecciona archivos individuales o carpetas completas, con opción de incluir subcarpetas.
@@ -36,11 +48,9 @@ expresamente marcando la opción de subida, los archivos desconocidos sí se env
   La aplicación pide confirmación antes de hacerlo.
 - Un resultado limpio no garantiza que un archivo sea seguro; los falsos positivos y negativos existen.
 
-## Descarga y uso
+## Uso rápido
 
-Descarga el ejecutable desde la
-[última release](https://github.com/csjdeacon/VirusTotal-Portable/releases/latest), cópialo donde
-quieras y ábrelo con doble clic:
+Copia el `.exe` donde quieras y ábrelo con doble clic:
 
 1. Pega tu clave API (gratis en <https://www.virustotal.com/gui/my-apikey>) y pulsa **Guardar**.
 2. Añade archivos o carpetas con los botones correspondientes.
