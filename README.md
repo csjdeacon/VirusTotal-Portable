@@ -1,4 +1,4 @@
-# VirusTotal portable cjdeacon
+# VirusTotal portable 
 
 ![Ventana principal de VirusTotal portable cjdeacon](captura.png)
 
